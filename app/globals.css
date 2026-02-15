@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --calm-50: #f8fafc;
+  --calm-800: #1e293b;
+}
+
+body {
+  @apply bg-slate-50 text-slate-800 antialiased;
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+/* Reduce glare: high contrast but soft */
+.focus-card-bg {
+  background: linear-gradient(145deg, #f8fafc 0%, #f1f5f9 100%);
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+}
+
+/* Phase 3: Shimmer — gradient pulse across screen */
+@keyframes shimmer-gradient {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.88; }
+}
+.shimmer-active {
+  animation: shimmer-gradient 2s ease-in-out;
+}
